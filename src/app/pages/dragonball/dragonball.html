@@ -1,0 +1,49 @@
+<p>dragonball works!</p>
+<hr />
+
+<section class="row">
+  <div class="col-12 col-sm-6">
+    <h3>Agregar {{ name() }} - {{ power() }}</h3>
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Nombre"
+      [value]="name()"
+      (change)="name.set(nameInput.value)"
+      #nameInput
+    />
+    <input 
+      type="number"
+      class="form-control mt-2"
+      placeholder="Poder"
+      [value]="power()"
+      (change)="power.set(+powerInput.value)"
+      (input)="power.set(+powerInput.value)"
+      #powerInput
+    />
+    <button (click)="addCharacter()" class="mt-2 btn btn-primary">Agregar</button>
+  </div>
+  <div class="col-12 col-sm-6">
+    <h3>Lista de personajes</h3>
+    <ul class="list-group">
+      @for (item of characters(); track item.id; let idx = $index) {
+        @if (item.power > 500) {
+          <li class="list-group-item">
+            <span>{{ idx + 1 }} - {{ item.name }}</span>
+            @if (item.power > 9000) {
+              <span class="badge bg-danger">Super Saiyajin</span>
+            } @else {
+              <span class="badge bg-primary">Normal</span>
+            }
+            <strong
+              [class.text-danger]="item.power > 9000"
+              [class.text-primary]="item.power < 9000"
+            >
+              ({{ item.power }})</strong
+            >
+          </li>
+        }
+      }
+    </ul>
+  </div>
+</section>

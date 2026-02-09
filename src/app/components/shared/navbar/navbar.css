@@ -1,0 +1,17 @@
+nav {
+  display: flex;
+  justify-content: space-around;
+  background-color: #212121;
+  color: white;
+  padding: 1rem;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a.active {
+  font-weight: bold;
+  border-bottom: 2px solid white;
+}

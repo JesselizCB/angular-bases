@@ -1,0 +1,9 @@
+button {
+  width: 75px;
+  padding: 5px;
+  margin: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid #007bff;
+  background-color: #438edd;
+  color: white;
+}
